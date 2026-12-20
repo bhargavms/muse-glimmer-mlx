@@ -1,0 +1,563 @@
+{
+  "notes": {
+    "bf16_loaded": false,
+    "bf16_reason": "BF16 checkpoint is ~55-60 GB and does not fit in 48 GB unified memory",
+    "reasoning_effort": "low",
+    "temperature": 0.0,
+    "trust_remote_code": false
+  },
+  "oq6e_fidelity": {
+    "wiki": {
+      "tokens": 8192,
+      "mean_nll": 2.10988,
+      "perplexity": 8.2473,
+      "top1_vs_gold": 0.54553
+    },
+    "code": {
+      "tokens": 2048,
+      "mean_nll": 0.10433,
+      "perplexity": 1.11,
+      "top1_vs_gold": 0.9707
+    }
+  },
+  "oq5e_fidelity": {
+    "wiki": {
+      "tokens": 8192,
+      "mean_nll": 2.11098,
+      "perplexity": 8.2563,
+      "top1_vs_gold": 0.5437
+    },
+    "code": {
+      "tokens": 2048,
+      "mean_nll": 0.10501,
+      "perplexity": 1.1107,
+      "top1_vs_gold": 0.96973
+    }
+  },
+  "oq5e_vs_oq6e": {
+    "wiki": {
+      "tokens": 8192,
+      "top1_agreement": 0.96021,
+      "mean_kl_nats": 0.009498,
+      "median_kl_nats": 0.00363
+    },
+    "code": {
+      "tokens": 2048,
+      "top1_agreement": 0.99756,
+      "mean_kl_nats": 0.000459,
+      "median_kl_nats": 2e-06
+    }
+  },
+  "oq5e_usability": {
+    "tools": [
+      {
+        "id": "weather_paris",
+        "score": {
+          "pass": true,
+          "calls": [
+            {
+              "name": "get_weather",
+              "arguments": {
+                "city": "Paris",
+                "unit": "celsius"
+              }
+            }
+          ],
+          "reason": "ok"
+        },
+        "gen": {
+          "prompt_tokens": 703,
+          "generation_tokens": 100,
+          "prompt_tps": 228.68,
+          "generation_tps": 19.82,
+          "peak_memory_gb": 24.68,
+          "elapsed_s": 8.13,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": " to=self<|message|>What is weather in Paris? Use celsius. Call tool.\n\nNeed invoke get_weather city Paris unit celsius<|eom|><|start|>assistant to=commentary<|message|>Checking the weather in Paris in Celsius.<|eom|><|start|>assistant to=get_weather<|message|><atem:function_calls>\n<atem:invoke name=\"get_weather\">\n<atem:parameter name=\"city\">Paris</atem:parameter>\n<atem:parameter name=\"unit\">celsius</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+      },
+      {
+        "id": "add_integers",
+        "score": {
+          "pass": true,
+          "calls": [
+            {
+              "name": "add",
+              "arguments": {
+                "a": "19",
+                "b": "23"
+              }
+            }
+          ],
+          "reason": "ok"
+        },
+        "gen": {
+          "prompt_tokens": 684,
+          "generation_tokens": 95,
+          "prompt_tps": 155.98,
+          "generation_tps": 17.99,
+          "peak_memory_gb": 24.66,
+          "elapsed_s": 9.68,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": " to=self<|message|>Use add tool to add 19 and 23.\n\nNeed invoke.<|eom|><|start|>assistant to=commentary<|message|>Adding 19 and 23 with the add tool.<|eom|><|start|>assistant to=add<|message|><atem:function_calls>\n<atem:invoke name=\"add\">\n<atem:parameter name=\"a\">19</atem:parameter>\n<atem:parameter name=\"b\">23</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+      },
+      {
+        "id": "string_version",
+        "score": {
+          "pass": true,
+          "calls": [
+            {
+              "name": "search_docs",
+              "arguments": {
+                "query": "pathlib",
+                "version": "3.13",
+                "limit": "5"
+              }
+            }
+          ],
+          "reason": "ok"
+        },
+        "gen": {
+          "prompt_tokens": 723,
+          "generation_tokens": 134,
+          "prompt_tps": 160.6,
+          "generation_tps": 18.78,
+          "peak_memory_gb": 24.61,
+          "elapsed_s": 11.65,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": " to=self<|message|>Search docs for \"pathlib\" keep version as string 3.13. Use limit 5.\n\nNeed call search_docs.<|eom|><|start|>assistant to=commentary<|message|>Searching the docs for \u201cpathlib\u201d (Python 3.13, limit 5).<|eom|><|start|>assistant to=search_docs<|message|><atem:function_calls>\n<atem:invoke name=\"search_docs\">\n<atem:parameter name=\"query\">pathlib</atem:parameter>\n<atem:parameter name=\"version\">3.13</atem:parameter>\n<atem:parameter name=\"limit\">5</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+      },
+      {
+        "id": "no_tool_needed",
+        "score": {
+          "pass": true,
+          "calls": [],
+          "reason": "no-tool"
+        },
+        "gen": {
+          "prompt_tokens": 692,
+          "generation_tokens": 39,
+          "prompt_tps": 168.69,
+          "generation_tps": 21.18,
+          "peak_memory_gb": 24.67,
+          "elapsed_s": 5.96,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "4"
+      },
+      {
+        "id": "json_schema",
+        "score": {
+          "pass": true,
+          "reason": "ok",
+          "parsed": {
+            "city": "Tokyo",
+            "country": "Japan",
+            "population_millions": 9.7
+          }
+        },
+        "gen": {
+          "prompt_tokens": 173,
+          "generation_tokens": 194,
+          "prompt_tps": 132.96,
+          "generation_tps": 19.52,
+          "peak_memory_gb": 24.17,
+          "elapsed_s": 11.25,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "{\"city\": \"Tokyo\", \"country\": \"Japan\", \"population_millions\": 9.7}"
+      }
+    ],
+    "tools_passed": 5,
+    "tools_total": 5,
+    "vision": [
+      {
+        "id": "ocr",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 694,
+          "generation_tokens": 107,
+          "prompt_tps": 138.71,
+          "generation_tps": 19.47,
+          "peak_memory_gb": 24.68,
+          "elapsed_s": 10.52,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "Invoice number: 1842\nCustomer: Ada Lovelace\nTotal: $128.50"
+      },
+      {
+        "id": "chart",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 810,
+          "generation_tokens": 94,
+          "prompt_tps": 142.61,
+          "generation_tps": 17.91,
+          "peak_memory_gb": 24.63,
+          "elapsed_s": 10.97,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "Q2 sold the most units.\n\nQ2 sold **70** units."
+      },
+      {
+        "id": "ui",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 634,
+          "generation_tokens": 76,
+          "prompt_tps": 134.39,
+          "generation_tps": 19.41,
+          "peak_memory_gb": 24.6,
+          "elapsed_s": 8.65,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "The dialog is asking:\n\n**\"Delete project?\"**\n\nwith the warning text:\n\n> \"This cannot be undone.\"\n\nThe two button labels are:\n\n1. **Cancel**\n2. **Delete**"
+      },
+      {
+        "id": "code",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 663,
+          "generation_tokens": 85,
+          "prompt_tps": 126.57,
+          "generation_tps": 16.89,
+          "peak_memory_gb": 24.64,
+          "elapsed_s": 10.29,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "hello MLX"
+      }
+    ],
+    "vision_passed": 4,
+    "vision_total": 4
+  },
+  "oq6e_usability": {
+    "tools": [
+      {
+        "id": "weather_paris",
+        "score": {
+          "pass": true,
+          "calls": [
+            {
+              "name": "get_weather",
+              "arguments": {
+                "city": "Paris",
+                "unit": "celsius"
+              }
+            }
+          ],
+          "reason": "ok"
+        },
+        "gen": {
+          "prompt_tokens": 703,
+          "generation_tokens": 100,
+          "prompt_tps": 219.13,
+          "generation_tps": 16.66,
+          "peak_memory_gb": 28.06,
+          "elapsed_s": 9.22,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": " to=self<|message|>What is weather in Paris? Use celsius. Call tool.\n\nNeed invoke get_weather city Paris unit celsius<|eom|><|start|>assistant to=commentary<|message|>Checking the weather in Paris in Celsius.<|eom|><|start|>assistant to=get_weather<|message|><atem:function_calls>\n<atem:invoke name=\"get_weather\">\n<atem:parameter name=\"city\">Paris</atem:parameter>\n<atem:parameter name=\"unit\">celsius</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+      },
+      {
+        "id": "add_integers",
+        "score": {
+          "pass": true,
+          "calls": [
+            {
+              "name": "add",
+              "arguments": {
+                "a": "19",
+                "b": "23"
+              }
+            }
+          ],
+          "reason": "ok"
+        },
+        "gen": {
+          "prompt_tokens": 684,
+          "generation_tokens": 92,
+          "prompt_tps": 158.72,
+          "generation_tps": 16.88,
+          "peak_memory_gb": 28.06,
+          "elapsed_s": 9.77,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": " to=self<|message|>Use add tool to add 19 and 23.<|eom|><|start|>assistant to=commentary<|message|>Adding 19 and 23 with the add tool.<|eom|><|start|>assistant to=add<|message|><atem:function_calls>\n<atem:invoke name=\"add\">\n<atem:parameter name=\"a\">19</atem:parameter>\n<atem:parameter name=\"b\">23</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+      },
+      {
+        "id": "string_version",
+        "score": {
+          "pass": true,
+          "calls": [
+            {
+              "name": "search_docs",
+              "arguments": {
+                "query": "pathlib",
+                "version": "3.13",
+                "limit": "5"
+              }
+            }
+          ],
+          "reason": "ok"
+        },
+        "gen": {
+          "prompt_tokens": 723,
+          "generation_tokens": 134,
+          "prompt_tps": 155.14,
+          "generation_tps": 16.37,
+          "peak_memory_gb": 28.02,
+          "elapsed_s": 12.86,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": " to=self<|message|>Search docs for \"pathlib\" keep version as string 3.13. Use limit 5.\n\nNeed call search_docs.<|eom|><|start|>assistant to=commentary<|message|>Searching the docs for \u201cpathlib\u201d (Python 3.13, limit 5).<|eom|><|start|>assistant to=search_docs<|message|><atem:function_calls>\n<atem:invoke name=\"search_docs\">\n<atem:parameter name=\"query\">pathlib</atem:parameter>\n<atem:parameter name=\"version\">3.13</atem:parameter>\n<atem:parameter name=\"limit\">5</atem:parameter>\n</atem:invoke>\n</atem:function_calls>"
+      },
+      {
+        "id": "no_tool_needed",
+        "score": {
+          "pass": true,
+          "calls": [],
+          "reason": "no-tool"
+        },
+        "gen": {
+          "prompt_tokens": 692,
+          "generation_tokens": 39,
+          "prompt_tps": 157.79,
+          "generation_tps": 17.57,
+          "peak_memory_gb": 28.05,
+          "elapsed_s": 6.62,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "4"
+      },
+      {
+        "id": "json_schema",
+        "score": {
+          "pass": true,
+          "reason": "ok",
+          "parsed": {
+            "city": "Tokyo",
+            "country": "Japan",
+            "population_millions": 37.4
+          }
+        },
+        "gen": {
+          "prompt_tokens": 173,
+          "generation_tokens": 275,
+          "prompt_tps": 129.44,
+          "generation_tps": 15.83,
+          "peak_memory_gb": 27.65,
+          "elapsed_s": 18.72,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "{\"city\": \"Tokyo\", \"country\": \"Japan\", \"population_millions\": 37.4}"
+      }
+    ],
+    "tools_passed": 5,
+    "tools_total": 5,
+    "vision": [
+      {
+        "id": "ocr",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 694,
+          "generation_tokens": 107,
+          "prompt_tps": 129.43,
+          "generation_tps": 15.32,
+          "peak_memory_gb": 28.06,
+          "elapsed_s": 12.38,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "Invoice number: 1842\nCustomer: Ada Lovelace\nTotal: $128.50"
+      },
+      {
+        "id": "chart",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 810,
+          "generation_tokens": 94,
+          "prompt_tps": 119.82,
+          "generation_tps": 15.46,
+          "peak_memory_gb": 28.12,
+          "elapsed_s": 12.93,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "Q2 sold the most units.\n\nQ2 sold **70** units."
+      },
+      {
+        "id": "ui",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 634,
+          "generation_tokens": 76,
+          "prompt_tps": 131.71,
+          "generation_tps": 16.66,
+          "peak_memory_gb": 28.08,
+          "elapsed_s": 9.4,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "The dialog is asking:\n\n**\"Delete project?\"**\n\nwith the warning text:\n\n> \"This cannot be undone.\"\n\nThe two button labels are:\n\n1. **Cancel**\n2. **Delete**"
+      },
+      {
+        "id": "code",
+        "score": {
+          "pass": true,
+          "missing": []
+        },
+        "gen": {
+          "prompt_tokens": 663,
+          "generation_tokens": 54,
+          "prompt_tps": 127.32,
+          "generation_tps": 17.17,
+          "peak_memory_gb": 28.07,
+          "elapsed_s": 8.37,
+          "finish_reason": "stop",
+          "kv_bits": null
+        },
+        "text": "hello MLX"
+      }
+    ],
+    "vision_passed": 4,
+    "vision_total": 4
+  },
+  "oq5e_context": {
+    "fp16_16384": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 16389,
+      "generation_tokens": 16,
+      "prompt_tps": 154.84,
+      "generation_tps": 19.8,
+      "peak_memory_gb": 25.57,
+      "elapsed_s": 106.68,
+      "finish_reason": "length",
+      "kv_bits": null,
+      "actual_prompt_tokens": 16389
+    },
+    "q8_16384": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 16389,
+      "generation_tokens": 16,
+      "prompt_tps": 132.96,
+      "generation_tps": 19.17,
+      "peak_memory_gb": 27.37,
+      "elapsed_s": 124.12,
+      "finish_reason": "length",
+      "kv_bits": 8,
+      "actual_prompt_tokens": 16389
+    },
+    "fp16_32768": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated. Summarize notes in one sentence.\n\n",
+      "prompt_tokens": 32805,
+      "generation_tokens": 16,
+      "prompt_tps": 149.4,
+      "generation_tps": 20.32,
+      "peak_memory_gb": 25.89,
+      "elapsed_s": 220.4,
+      "finish_reason": "length",
+      "kv_bits": null,
+      "actual_prompt_tokens": 32805
+    },
+    "q8_32768": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 32805,
+      "generation_tokens": 16,
+      "prompt_tps": 137.4,
+      "generation_tps": 18.29,
+      "peak_memory_gb": 29.9,
+      "elapsed_s": 239.66,
+      "finish_reason": "length",
+      "kv_bits": 8,
+      "actual_prompt_tokens": 32805
+    }
+  },
+  "oq6e_context": {
+    "fp16_16384": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 16389,
+      "generation_tokens": 16,
+      "prompt_tps": 175.32,
+      "generation_tps": 17.43,
+      "peak_memory_gb": 29.02,
+      "elapsed_s": 94.42,
+      "finish_reason": "length",
+      "kv_bits": null,
+      "actual_prompt_tokens": 16389
+    },
+    "q8_16384": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 16389,
+      "generation_tokens": 16,
+      "prompt_tps": 140.49,
+      "generation_tps": 15.89,
+      "peak_memory_gb": 30.87,
+      "elapsed_s": 117.69,
+      "finish_reason": "length",
+      "kv_bits": 8,
+      "actual_prompt_tokens": 16389
+    },
+    "fp16_32768": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 32805,
+      "generation_tokens": 16,
+      "prompt_tps": 129.46,
+      "generation_tps": 16.06,
+      "peak_memory_gb": 29.37,
+      "elapsed_s": 254.43,
+      "finish_reason": "length",
+      "kv_bits": null,
+      "actual_prompt_tokens": 32805
+    },
+    "q8_32768": {
+      "text": " to=self<|message|>Apple Silicon inference notes repeated many times. Summarize notes in one",
+      "prompt_tokens": 32805,
+      "generation_tokens": 16,
+      "prompt_tps": 129.07,
+      "generation_tps": 16.54,
+      "peak_memory_gb": 33.38,
+      "elapsed_s": 255.17,
+      "finish_reason": "length",
+      "kv_bits": 8,
+      "actual_prompt_tokens": 32805
+    }
+  }
+}
