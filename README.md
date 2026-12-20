@@ -46,6 +46,14 @@ Fidelity writes large `.npz` logit dumps under `results/`. Those files are gitig
 
 The BF16 base checkpoint does not fit in 48 GB unified memory, so the proof script compares `oQ5e` with `oQ6e` rather than with BF16.
 
+## Contributing
+
+Only the repository owner has write access. Everyone else must fork this repository and open a pull request from that fork. CI runs on `pull_request` with read-only `GITHUB_TOKEN` permissions and does not use repository secrets.
+
+## CI
+
+Pull requests run `python scripts/ci_check.py`. That check compiles the eval scripts, validates the recorded JSON, and confirms the vision fixtures are present. It does not download model weights or run MLX.
+
 ## License
 
 Apache License 2.0. The original model is by Meta Superintelligence Labs.
